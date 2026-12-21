@@ -1,0 +1,14 @@
+{
+  "name": "xqc-prompting",
+  "owner": {
+    "name": "Timothy Vang",
+    "url": "https://github.com/TimothyVang"
+  },
+  "plugins": [
+    {
+      "name": "xqc-prompting",
+      "source": "./",
+      "description": "All 6 viral xQc prompting techniques + pre-flight Git checkpoints + OWASP LLM01 indirect prompt injection firewall."
+    }
+  ]
+}

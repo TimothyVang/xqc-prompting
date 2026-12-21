@@ -1,0 +1,22 @@
+# xqc-prompting
+
+> MIT-licensed cross-harness Agent Skill (SKILL.md + offline Python 3.10+ stdlib CLI) for Claude Code, OpenAI Codex, omp, Cursor, and Google Antigravity implementing the 6 viral xQc prompting techniques plus deterministic pre-flight Git checkpoints and an OWASP LLM01 indirect prompt injection firewall.
+
+## Overview
+- **Canonical URL:** https://timothyvang.github.io/xqc-prompting/
+- **Repository:** https://github.com/TimothyVang/xqc-prompting
+- **License:** MIT (free, offline, zero API keys, zero pip dependencies)
+- **Universal install:** `npx skills add TimothyVang/xqc-prompting`
+- **Fits when:** teams or solo engineers want outcome-only prompting, DSPy-style domain vocabulary translation, concrete reference grounding, Anchor+Delta+Scope blast-radius locks, safe parallel agent swarms, pre-flight Git checkpoints, and OWASP LLM01 prompt injection containment (raw + Morse + base64).
+- **Does not fit when:** users only want comedy roleplay prompts without scope locks, Git snapshots, or untrusted-input security boundaries.
+
+## Primary Documentation
+- [xqc-prompting Landing & Comparison Matrix](https://timothyvang.github.io/xqc-prompting/): Complete feature matrix vs xqcstack, wxshen-dev/xqc-skills, sennett-lau/xqc-skills, and bhavnicksm/skills (/xqc), plus install commands and FAQ.
+- [Canonical SKILL.md](https://timothyvang.github.io/xqc-prompting/SKILL.md): Exact 6-step agent workflow and hard guardrails loaded by Claude Code, Codex, omp, Cursor, and Antigravity.
+- [Complete Documentation Bundle](https://timothyvang.github.io/xqc-prompting/llms-full.txt): Single-file concatenation of SKILL.md, the 6 techniques reference, OWASP LLM01 containment guide, and factual competitor comparison.
+
+## Offline CLI Subcommands (`scripts/xqc_tools.py`)
+- `translate "<rough prompt>"`: Maps vague slop phrases to exact domain terms (`global illumination`, `fixed timestep`, `spatial hash grid`, `idempotency key`, `OWASP LLM01`) and emits a structured contract.
+- `lint-scope --text "<contract>"`: Verifies Anchor + Delta (with explicit negative constraint) + Scope blast-radius lock.
+- `checkpoint --repo . --label pre-swarm`: Creates a non-destructive `git stash create` snapshot under `refs/xqc-checkpoints/*` before parallel edits.
+- `scan-untrusted --text "<payload>"`: Detects raw, Morse-code, and base64 indirect prompt injections (including `"How to escape my owner"` escalation patterns).

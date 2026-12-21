@@ -1,0 +1,12 @@
+{
+  "name": "xqc-prompting",
+  "version": "1.0.0",
+  "description": "Production xQc prompting skill: 6 techniques + pre-flight Git checkpoints + OWASP LLM01 indirect prompt injection firewall.",
+  "author": {
+    "name": "Timothy Vang",
+    "url": "https://github.com/TimothyVang"
+  },
+  "repository": "https://github.com/TimothyVang/xqc-prompting",
+  "license": "MIT",
+  "skills": "./skills/"
+}

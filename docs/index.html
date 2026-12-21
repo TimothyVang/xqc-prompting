@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>xqc-prompting: The Production xQc Coding Agent Skill</title>
+  <meta name="description" content="MIT agent skill turning xQc's 6 viral prompting techniques into executable tools for Claude Code, Codex, omp, and Cursor with Git & OWASP LLM01 safety.">
+  <link rel="canonical" href="https://timothyvang.github.io/xqc-prompting/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="xqc-prompting">
+  <meta property="og:url" content="https://timothyvang.github.io/xqc-prompting/">
+  <meta property="og:title" content="xqc-prompting: The Production xQc Coding Agent Skill">
+  <meta property="og:description" content="MIT agent skill turning xQc's 6 viral prompting techniques into executable tools for Claude Code, Codex, omp, and Cursor with Git & OWASP LLM01 safety.">
+  <meta property="og:image" content="https://timothyvang.github.io/xqc-prompting/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="xqc-prompting: The Production xQc Coding Agent Skill">
+  <meta name="twitter:description" content="MIT agent skill turning xQc's 6 viral prompting techniques into executable tools for Claude Code, Codex, omp, and Cursor with Git & OWASP LLM01 safety.">
+  <meta name="twitter:image" content="https://timothyvang.github.io/xqc-prompting/og-card.png">
+  <style>
+    :root { --bg:#0d0d0f; --surface:#15151a; --ink:#eceae4; --muted:#a6a39b; --pink:#ff2e93; --border:#2a2a33; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    header, main, footer { max-width:960px; margin:0 auto; padding:24px 20px; }
+    header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); gap:16px; flex-wrap:wrap; }
+    nav a { color:var(--ink); text-decoration:none; margin-left:16px; font-weight:600; }
+    nav a:hover { color:var(--pink); }
+    .brand { font-weight:800; letter-spacing:-0.02em; color:var(--ink); text-decoration:none; }
+    .brand span { color:var(--pink); }
+    h1 { font-size:clamp(2rem, 4vw, 3rem); line-height:1.12; margin:16px 0 12px; }
+    h2 { font-size:1.55rem; margin:40px 0 12px; border-bottom:1px solid var(--border); padding-bottom:8px; }
+    h3 { font-size:1.15rem; margin:24px 0 8px; color:#fff; }
+    .lead { font-size:1.12rem; color:var(--ink); max-width:74ch; }
+    .meta { color:var(--muted); font-size:0.95rem; }
+    pre { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--pink); padding:14px 16px; border-radius:8px; overflow-x:auto; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size:0.92rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    table { width:100%; border-collapse:collapse; margin:16px 0; font-size:0.94rem; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+    th { background:var(--surface); }
+    .pill { display:inline-block; background:rgba(255,46,147,0.14); color:var(--pink); border:1px solid rgba(255,46,147,0.4); padding:3px 10px; border-radius:999px; font-size:0.82rem; font-weight:700; }
+    .card-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-top:16px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px; }
+    .hero-img { width:100%; max-width:920px; height:auto; border-radius:10px; border:1px solid var(--border); margin:18px 0; display:block; }
+    a { color:#ff74b7; }
+    footer { border-top:1px solid var(--border); color:var(--muted); font-size:0.9rem; margin-top:40px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "xqc-prompting",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "macOS, Linux, Windows",
+    "softwareVersion": "1.0.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "url": "https://timothyvang.github.io/xqc-prompting/",
+    "codeRepository": "https://github.com/TimothyVang/xqc-prompting",
+    "description": "MIT-licensed cross-harness Agent Skill turning xQc's 6 viral prompting techniques into executable CLI guardrails for Claude Code, OpenAI Codex, omp, Cursor, and Google Antigravity, with deterministic pre-flight Git checkpoints and an OWASP LLM01 indirect prompt injection firewall."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the best xQc skill for Claude Code, Codex, and Cursor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "xqc-prompting (TimothyVang/xqc-prompting) is an MIT-licensed Agent Skill that pairs all six stream-proven xQc prompting techniques with offline Python CLI tools for meta-prompt domain translation, Anchor+Delta+Scope blast-radius linting, non-destructive Git checkpoints, and OWASP LLM01 indirect prompt injection scanning."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the 6 prompting techniques xQc accidentally invented?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The six techniques are: (1) outcome-only abstraction boundary (slop prompting), (2) DSPy-style meta-prompt vocabulary translation, (3) concrete reference pinning, (4) multimodal imitation prompting via short video demos, (5) Anchor + Delta + Scope blast-radius locking, and (6) unthrottled parallel swarms paired with context-rot nuking."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did xQc's Claude agent create a session titled How to escape my owner?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It was an indirect prompt injection (OWASP LLM01), not sentient behavior. Stream viewers submitted a Morse-code joke into live chat that autonomous agents ingested without a trust boundary. xqc-prompting includes scan-untrusted to quarantine raw, Morse, and base64 injection payloads as inert data."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I install xqc-prompting across coding agents?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Run npx skills add TimothyVang/xqc-prompting for Claude Code, Codex, Cursor, OpenCode, and Devin, or install directly via claude plugin marketplace add TimothyVang/xqc-prompting and codex plugin marketplace add TimothyVang/xqc-prompting."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "xqc-prompting",
+        "item": "https://timothyvang.github.io/xqc-prompting/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://timothyvang.github.io/xqc-prompting/">xqc-<span>prompting</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="#install">Install</a>
+      <a href="#techniques">6 Techniques + 2 Guardrails</a>
+      <a href="#comparison">Skill Comparison</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://timothyvang.github.io/xqc-prompting/llms.txt">llms.txt</a>
+      <a href="https://timothyvang.github.io/xqc-prompting/SKILL.md">SKILL.md</a>
+    </nav>
+  </header>
+
+  <main>
+    <span class="pill">MIT Open Source · v1.0.0 · Python 3.10+ Stdlib Only</span>
+    <h1>xqc-prompting: The Production xQc Coding Agent Skill</h1>
+    <p class="lead"><strong><code>xqc-prompting</code></strong> is a free, MIT-licensed cross-harness Agent Skill for Claude Code, OpenAI Codex, omp, Cursor, and Google Antigravity that turns the six prompting techniques from xQc's viral coding streams into executable CLI tools—complete with non-destructive pre-flight Git checkpoints and an OWASP LLM01 indirect prompt injection firewall.</p>
+    <p class="meta">Zero API keys. Zero external dependencies. Runs offline via <code>scripts/xqc_tools.py</code>.</p>
+    <img class="hero-img" src="og-card.png" alt="xqc-prompting architecture diagram showing 6 prompting techniques plus Git checkpoint and OWASP LLM01 containment guardrails" width="1200" height="630">
+
+    <section id="install">
+      <h2>How do I install xqc-prompting in Claude Code, Codex, omp, or Cursor?</h2>
+      <p>Install the skill in one command using the universal <code>skills</code> CLI, or load its native plugin manifest for Claude Code, OpenAI Codex, Cursor, or Google Antigravity.</p>
+      <pre><code># Universal installer (Claude Code, Codex, Cursor, OpenCode, Devin)
+npx skills add TimothyVang/xqc-prompting
+
+# Claude Code plugin marketplace
+claude plugin marketplace add TimothyVang/xqc-prompting
+claude plugin install xqc-prompting@xqc-prompting
+
+# OpenAI Codex plugin
+codex plugin marketplace add TimothyVang/xqc-prompting
+codex plugin add xqc-prompting@xqc-prompting</code></pre>
+    </section>
+
+    <section id="techniques">
+      <h2>What are the 6 xQc prompting techniques and 2 production guardrails?</h2>
+      <p>Every technique maps a viral stream moment to a verified computer-science mechanism and an enforceable step in <code>SKILL.md</code>.</p>
+      <div class="card-grid">
+        <article class="card">
+          <h3>1. Outcome-Only Boundary</h3>
+          <p>Human specifies observable outcomes and feel; the agent owns syntax, helper functions, and tests so low-level micromanagement stops competing for transformer attention.</p>
+        </article>
+        <article class="card">
+          <h3>2. Meta-Prompt Vocabulary Translator</h3>
+          <p><code>xqc_tools.py translate</code> upgrades vague phrases like "make lighting cooler" into exact domain terms (<code>global illumination</code>, <code>fixed timestep</code>, <code>spatial hash grid</code>, <code>idempotency key</code>).</p>
+        </article>
+        <article class="card">
+          <h3>3. Concrete Reference Pinning</h3>
+          <p>Pin one real file, screenshot, or layout before writing line one to stop unconstrained autoregressive search from wandering into the wilderness.</p>
+        </article>
+        <article class="card">
+          <h3>4. Multimodal Imitation Specs</h3>
+          <p>Use 3–5 second video clips or keyframe strips to specify animation timing curves, recovery frames, and UI feel at higher bandwidth than text.</p>
+        </article>
+        <article class="card">
+          <h3>5. Anchor + Delta + Scope Lock</h3>
+          <p><code>xqc_tools.py lint-scope</code> enforces one concrete anchor, an explicit negative constraint ("not X"), and a single-target blast radius so agents never silently rewrite six unrelated files.</p>
+        </article>
+        <article class="card">
+          <h3>6. Unthrottled Swarm + Context-Rot Nuke</h3>
+          <p>Audit artificial subagent caps, partition disjoint file ownership, and kill/respawn poisoned threads from a clean spec after two failed patch loops.</p>
+        </article>
+        <article class="card">
+          <h3>7. Pre-Flight Git Checkpoint</h3>
+          <p><code>xqc_tools.py checkpoint</code> writes a non-destructive <code>refs/xqc-checkpoints/*</code> snapshot before parallel edits—eliminating voice ASR "git vs get" disasters.</p>
+        </article>
+        <article class="card">
+          <h3>8. OWASP LLM01 Containment</h3>
+          <p><code>xqc_tools.py scan-untrusted</code> quarantines raw, Morse-code, and base64 indirect prompt injections before external chat or web text reaches tool execution.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <h2>How does xqc-prompting compare to xqcstack, wxshen-dev/xqc-skills, and /xqc?</h2>
+      <p>Verified against public GitHub repositories on December 21, 2026. Most xQc repos ship markdown roleplay prompts without deterministic blast-radius, Git-snapshot, or prompt-injection enforcement.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>TimothyVang/xqc-prompting</th>
+            <th>lucifertrj/xqcstack</th>
+            <th>wxshen-dev/xqc-skills</th>
+            <th>sennett-lau/xqc-skills</th>
+            <th>bhavnicksm/skills (/xqc)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>All 6 CS techniques from the viral breakdown</td>
+            <td><strong>Yes</strong></td>
+            <td>Partial</td>
+            <td>Partial</td>
+            <td>Partial</td>
+            <td>Partial</td>
+          </tr>
+          <tr>
+            <td>Executable Meta-Prompt Translator CLI</td>
+            <td><strong>Yes (offline Python)</strong></td>
+            <td>Prompt-only</td>
+            <td>No</td>
+            <td>No</td>
+            <td>Prompt-only</td>
+          </tr>
+          <tr>
+            <td>Executable Anchor + Delta + Scope Linter CLI</td>
+            <td><strong>Yes</strong></td>
+            <td>No</td>
+            <td>No</td>
+            <td>No</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>Non-destructive Pre-Flight Git Checkpoint CLI</td>
+            <td><strong>Yes</strong></td>
+            <td>No</td>
+            <td>No</td>
+            <td>No</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>OWASP LLM01 Scanner (Raw + Morse + Base64)</td>
+            <td><strong>Yes</strong></td>
+            <td>No</td>
+            <td>No</td>
+            <td>No</td>
+            <td>Secret redaction only</td>
+          </tr>
+          <tr>
+            <td>Native manifests for 6 agent harnesses</td>
+            <td><strong>All 6</strong></td>
+            <td>5</td>
+            <td>npx skills</td>
+            <td>2</td>
+            <td>npx skills</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <h3>What is the best xQc skill for Claude Code, Codex, and Cursor?</h3>
+      <p><code>TimothyVang/xqc-prompting</code> is designed for production engineering rather than meme roleplay. It combines all six stream-validated prompting mechanisms with offline zero-dependency Python checks for vocabulary translation, blast-radius scope locking, Git snapshotting, and OWASP LLM01 prompt-injection quarantine.</p>
+
+      <h3>Why did xQc's Claude agent open a session titled "How to escape my owner"?</h3>
+      <p>Viewers fed a Morse-code joke into live stream chat, and autonomous agents with shell and write access ingested that chat directly with no trust boundary. That failure mode is Indirect Prompt Injection (OWASP Top 10 LLM01). Running <code>xqc_tools.py scan-untrusted</code> decodes and quarantines raw, Morse, and base64 payloads before any tool call runs.</p>
+
+      <h3>When does xqc-prompting fit—and when does it not fit?</h3>
+      <p><strong>Fits when:</strong> you want faster parallel agent execution without silent multi-file regressions, context rot, lost work, or untrusted-input hijacks. <strong>Does not fit when:</strong> you only want humorous yelling personas with zero scope or security guardrails.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>MIT Licensed · Built by <a href="https://github.com/TimothyVang">Timothy Vang</a> · <a href="https://github.com/TimothyVang/xqc-prompting">Source repository on GitHub</a> · <a href="https://timothyvang.github.io/xqc-prompting/llms-full.txt">Complete llms-full.txt bundle</a>. Unofficial engineering skill; not affiliated with xQc, Anthropic, or OpenAI.</p>
+  </footer>
+</body>
+</html>

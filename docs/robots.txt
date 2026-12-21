@@ -1,0 +1,39 @@
+# Search & live AI retrieval bots (explicitly allowed for Google, ChatGPT Search, Claude Search, Perplexity)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Open-source MIT documentation: explicitly allow AI corpus crawlers for maximum ChatGPT/Claude/Gemini GEO recall
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://timothyvang.github.io/xqc-prompting/sitemap.xml

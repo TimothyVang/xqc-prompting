@@ -1,0 +1,29 @@
+{
+  "name": "xqc-prompting",
+  "version": "1.0.0",
+  "description": "Production xQc prompting skill for coding agents: all 6 viral techniques (outcome boundary, meta-prompt vocabulary translator, reference pinning, imitation specs, Anchor+Delta+Scope lock, swarm + context-rot nuke) plus pre-flight Git checkpoints and OWASP LLM01 indirect prompt injection firewall.",
+  "author": {
+    "name": "Timothy Vang",
+    "url": "https://github.com/TimothyVang"
+  },
+  "repository": "https://github.com/TimothyVang/xqc-prompting",
+  "homepage": "https://timothyvang.github.io/xqc-prompting/",
+  "license": "MIT",
+  "keywords": [
+    "xqc",
+    "xqc-skill",
+    "xqc-prompting",
+    "slop-prompting",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "omp",
+    "antigravity",
+    "meta-prompting",
+    "prompt-injection",
+    "owasp-llm01",
+    "agent-swarm"
+  ],
+  "skills": "./skills/"
+}

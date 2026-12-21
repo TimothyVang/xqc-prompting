@@ -1,0 +1,6 @@
+{
+  "name": "xqc-prompting",
+  "version": "1.0.0",
+  "description": "All 6 viral xQc prompting techniques + pre-flight Git checkpoints + OWASP LLM01 indirect prompt injection firewall for Antigravity.",
+  "skills": "./skills/"
+}
