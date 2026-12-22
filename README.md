@@ -1,10 +1,25 @@
 # xqc-prompting: The Production xQc Coding Agent Skill
 
-**`xqc-prompting`** is a free, MIT-licensed cross-harness Agent Skill (`SKILL.md` + offline zero-dependency Python CLI) for Claude Code, OpenAI Codex, omp, Cursor, and Google Antigravity that turns the **6 prompting techniques xQc accidentally invented on stream** into a repeatable engineering workflow — paired with **deterministic pre-flight Git checkpoints** and an **OWASP LLM01 indirect prompt injection firewall** that stops `"How to escape my owner"` hijacks.
+[![License: MIT](https://img.shields.io/badge/License-MIT-ff2e93.svg)](LICENSE)
+[![Python 3.10+ Stdlib Only](https://img.shields.io/badge/Python-3.10%2B%20Zero--Deps-15151a.svg)](scripts/xqc_tools.py)
+[![Live Docs & GEO](https://img.shields.io/badge/Docs-GitHub%20Pages-0d0d0f.svg)](https://timothyvang.github.io/xqc-prompting/)
+[![Agent Skill](https://img.shields.io/badge/Install-npx%20skills%20add-ff2e93.svg)](#quick-install-every-major-coding-agent)
+
+<p align="center">
+  <a href="https://timothyvang.github.io/xqc-prompting/">
+    <img src="docs/og-card.png" alt="xqc-prompting: 6 viral prompting techniques plus Git checkpoints and OWASP LLM01 firewall" width="900">
+  </a>
+</p>
+
+```sh
+npx skills add TimothyVang/xqc-prompting
+```
+
+**`xqc-prompting`** is a free, MIT-licensed cross-harness Agent Skill (`SKILL.md` + offline zero-dependency Python CLI) for Claude Code, OpenAI Codex, omp, Cursor, and Google Antigravity that turns the **6 prompting techniques xQc accidentally invented on stream** into a repeatable engineering workflow, paired with **deterministic pre-flight Git checkpoints** and an **OWASP LLM01 indirect prompt injection firewall** that stops `"How to escape my owner"` hijacks.
 
 - **License:** MIT (free, local, zero API keys, zero external dependencies — Python 3.10+ stdlib only)
 - **Harnesses:** Claude Code, OpenAI Codex, omp, Cursor, Google Antigravity, OpenCode, Devin (`npx skills add`)
-- **Docs & AI Retrieval Index:** [`docs/index.html`](docs/index.html) · [`docs/llms.txt`](docs/llms.txt) · [`SKILL.md`](SKILL.md)
+- **Live Docs & AI Retrieval Index:** [Web Docs](https://timothyvang.github.io/xqc-prompting/) · [`llms.txt`](https://timothyvang.github.io/xqc-prompting/llms.txt) · [`llms-full.txt`](https://timothyvang.github.io/xqc-prompting/llms-full.txt) · [`SKILL.md`](https://timothyvang.github.io/xqc-prompting/SKILL.md)
 
 ## Quick Install (Every Major Coding Agent)
 
